@@ -1,31 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title }} · SecurityGrid</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-</head>
-<body>
-<header class="w">
-<nav aria-label="Main">
-<a class="logo" href="/#top"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SecurityGrid</a>
-<ul><li><a href="/#focus">Focus</a></li><li><a href="/#reading">Reading</a></li><li><a href="/#notes">Notes</a></li><li><a href="/#contact">Contact</a></li></ul>
-</nav>
-</header>
-
-<main class="w doc">
-<h1>{{ page.title }}</h1>
-<p class="meta">{% if page.source %}{{ page.source }} · {{ page.publication }} · {% endif %}{{ page.date | date: "%d %b %Y" }}</p>
-{% if page.original_url %}<p>Original article: <a href="{{ page.original_url }}">{{ page.original_url }}</a></p>{% endif %}
-{% if page.takeaways %}<h2>Key takeaways</h2><ul>{% for t in page.takeaways %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
-{% if page.view %}<h2>My view</h2><blockquote>{{ page.view }}</blockquote>{% endif %}
-{{ content }}
-<p><a href="/">Back to SecurityGrid</a></p>
-</main>
-<footer class="w">© <span id="y">2026</span> SecurityGrid · securitygrid.in</footer>
-<script>{document.getElementById('y').textContent=new Date().getFullYear()}</script>
-</body>
-</html>
+---
+layout: default
+page_type: note
+---
+<div class="head"><div><p class="crumb"><a href="/">Knowledge map</a> / <a href="/notes/">Reading notes</a></p><h1>{{ page.title }}</h1><p class="sum">{{ page.source }}{% if page.publication %} · {{ page.publication }}{% endif %} · {{ page.date | date: "%-d %B %Y" }}</p></div></div>
+{% if page.original_url %}<section class="box"><h2>Original article</h2><div class="b"><a href="{{ page.original_url }}">{{ page.original_url }}</a></div></section>{% endif %}
+<div class="two">{% if page.takeaways %}<section class="box"><h2>Key takeaways</h2><div class="b"><ul>{% for t in page.takeaways %}<li>{{ t }}</li>{% endfor %}</ul></div></section>{% endif %}
+{% if page.view %}<section class="box prac"><h2>My view</h2><div class="b">{{ page.view }}</div></section>{% endif %}</div>
+<section class="box"><h2>Analysis</h2><div class="b">{{ content }}</div></section>

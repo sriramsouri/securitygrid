@@ -1,15 +1,18 @@
 title: "SecurityGrid"
+description: "A security knowledge base: governance, risk, network security, identity, AI governance and resilience."
 url: "https://securitygrid.in"
 baseurl: ""
 markdown: kramdown
-permalink: /articles/:title/
 exclude: [templates, README.md, Gemfile, Gemfile.lock]
 collections:
+  topics:
+    output: true
+    permalink: /topics/:name/
   reading:
     output: true
     permalink: /reading/:name/
 defaults:
+  - scope: { path: "", type: topics }
+    values: { layout: topic, page_type: topic }
   - scope: { path: "", type: reading }
-    values: { layout: note }
-  - scope: { path: "", type: posts }
-    values: { layout: note }
+    values: { layout: note, page_type: note }

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}SecurityGrid</title>
+<meta name="description" content="{{ page.summary | default: site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-page="{{ page.page_type | default: "note" }}" data-slug="{{ page.slug }}">
+<header class="bar"><div class="in"><a class="logo" href="/"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SecurityGrid<small>knowledge base</small></a><button class="menu" id="mb" type="button" aria-expanded="false" aria-controls="side">Topics</button><form class="find" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search topics and notes</label><input id="q" type="search" autocomplete="off" placeholder="Search topics and notes"></form></div></header>
+<div class="app"><nav class="side" id="side" aria-label="Topics"></nav>
+<main id="view">{{ content }}</main></div>
+<script type="application/json" id="topics">[{% assign ts = site.topics | sort: "order" %}{% for t in ts %}{"slug":{{ t.slug | jsonify }},"title":{{ t.title | jsonify }},"group":{{ t.group | jsonify }},"order":{{ t.order | default: 99 }},"summary":{{ t.summary | jsonify }},"url":{{ t.url | jsonify }},"text":{{ t.content | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script type="application/json" id="notes">[{% assign ns = site.reading | sort: "date" | reverse %}{% for n in ns %}{"source":{{ n.source | jsonify }},"publication":{{ n.publication | default: "" | jsonify }},"date":{{ n.date | date: "%-d %b %Y" | jsonify }},"url":{{ n.url | jsonify }},"title":{{ n.title | jsonify }},"summary":{{ n.summary | default: n.view | default: "" | jsonify }},"topics":{{ n.topics | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
