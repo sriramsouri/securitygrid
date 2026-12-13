@@ -16,7 +16,7 @@ a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
 .find input{width:100%;font:16px "Instrument Sans",sans-serif;background:#2a2a28;border:1px solid #3d3c39;color:#f1efe9;padding:9px 12px 9px 36px;min-height:42px}
 .find input::placeholder{color:#9b9992}.find input:focus{outline:none;border-color:#ff6a4d}
 .find svg{position:absolute;left:11px;top:50%;width:16px;height:16px;transform:translateY(-50%);stroke:#9b9992}
-.menu{display:none;all:unset;color:#f1efe9;border:1px solid #3d3c39;padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.menu{all:unset;display:none;color:#f1efe9;border:1px solid #3d3c39;padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px}
 .app{display:grid;grid-template-columns:260px minmax(0,1fr)}
 .side{background:var(--side);border-right:1px solid var(--rule);padding:18px 0 28px;position:sticky;top:66px;height:calc(100vh - 66px);overflow-y:auto}
 .side h4{font-size:13px;font-weight:700;margin:18px 20px 6px;color:var(--ink);display:flex;align-items:center;gap:8px}
