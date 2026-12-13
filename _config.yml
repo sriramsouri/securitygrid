@@ -1,0 +1,32 @@
+title: "SecurityGrid"
+subtitle: "Security & Governance Leader"
+description: "Network and cloud security leader with 15 years across India, Hong Kong, the UK and Singapore. CISSP, CISA. ISO 27001, risk management and secure cloud architecture."
+url: "https://securitygrid.in"
+baseurl: ""
+remote_theme: "mmistakes/minimal-mistakes@4.26.2"
+minimal_mistakes_skin: "dirt"
+locale: "en-GB"
+search: true
+markdown: kramdown
+permalink: /:categories/:title/
+
+author:
+  name: "Sriram Somayajula"
+  bio: "Security & governance leader. CISSP · CISA. Hyderabad, India."
+  location: "Hyderabad, India"
+  links:
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/sriram-somayajula/"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/sriramsouri"
+
+include: [_pages]
+plugins: [jekyll-remote-theme, jekyll-feed, jekyll-sitemap, jekyll-seo-tag, jekyll-include-cache]
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: single, author_profile: true, read_time: true, share: false, related: true }
+  - scope: { path: "_pages", type: pages }
+    values: { layout: single, author_profile: true }
